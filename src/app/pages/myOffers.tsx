@@ -1,4 +1,4 @@
-import { OFFER_CARD_STACK_WIDTH, OfferThumbnail } from "@/components/OfferThumbnail"
+import { OfferThumbnail } from "@/components/OfferThumbnail"
 import { ConfirmationModal } from "@/components/ConfirmationModal"
 import { Header } from "@/components/Header"
 import { useAuth } from "@/hooks/useAuth"
@@ -113,7 +113,6 @@ function getStatusConfig(status: string) {
 
 function MyOfferCard({ item, onCancelled }: { item: MyOffer; onCancelled: () => Promise<void> }) {
 	const { width } = useWindowDimensions()
-	const stackImage = width < OFFER_CARD_STACK_WIDTH
 	const [cancelling, setCancelling] = useState(false)
 	const [confirmCancelVisible, setConfirmCancelVisible] = useState(false)
 	const typeLabel = item.type === "sell" ? "Venda" : "Compra"
@@ -158,14 +157,14 @@ function MyOfferCard({ item, onCancelled }: { item: MyOffer; onCancelled: () => 
 	return (
 		<>
 			<View className="bg-white rounded-2xl p-3 mb-4 shadow-sm border border-gray-100">
-				<View className={stackImage ? "gap-3" : "flex-row gap-3"}>
-					<OfferThumbnail source={acaiImage} fullWidth={stackImage} />
+				<View className="flex-row gap-3">
+					<OfferThumbnail source={acaiImage} />
 
 					<View className="min-w-0 flex-1 justify-between">
 						<View className="gap-2">
 							<View className="flex-row items-center gap-1">
 								<MapPin size={14} color="#7C3AED" />
-								<Text className="text-gray-700 font-medium text-sm">
+								<Text numberOfLines={2} className="min-w-0 flex-1 text-gray-700 font-medium text-sm">
 									{item.municipality.name} - {item.municipality.state}
 								</Text>
 							</View>
@@ -181,7 +180,7 @@ function MyOfferCard({ item, onCancelled }: { item: MyOffer; onCancelled: () => 
 								{item.volume.original} {item.volume.unit} disponíveis
 							</Text>
 
-							<View className="flex-row gap-2">
+							<View className="flex-row flex-wrap gap-1">
 								<Text className="bg-violet-100 text-violet-700 text-xs px-2 py-1 rounded-full">
 									{typeLabel}
 								</Text>
@@ -207,7 +206,7 @@ function MyOfferCard({ item, onCancelled }: { item: MyOffer; onCancelled: () => 
 
 					<View className="items-end justify-between">
 						<View className="items-end">
-							<Text className="text-2xl font-bold text-violet-700">
+							<Text className={width < 380 ? "text-xl font-bold text-violet-700" : "text-2xl font-bold text-violet-700"}>
 								R$ {formatPrice(item.price)}
 							</Text>
 

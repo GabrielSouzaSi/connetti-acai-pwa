@@ -1,4 +1,4 @@
-import { OFFER_CARD_STACK_WIDTH, OfferThumbnail } from "@/components/OfferThumbnail"
+import { OfferThumbnail } from "@/components/OfferThumbnail"
 import { UpgradePlanModal } from "@/components/UpgradePlanModal"
 import { calculateOfferValues, formatOfferCurrency } from "@/utils/offerValues"
 import { router } from "expo-router"
@@ -61,7 +61,6 @@ function formatOfferDate(value: string) {
 
 export function AcaiCard({ item, image }: AcaiCardProps) {
 	const { width } = useWindowDimensions()
-	const isCompact = width < OFFER_CARD_STACK_WIDTH
 	const typeLabel = item.type === "sell" ? "Venda" : "Compra"
 	const pricePerKg =
 		calculateOfferValues(item.volume.original, item.volume.unit, item.price)?.kg.unitPrice ??
@@ -80,105 +79,15 @@ export function AcaiCard({ item, image }: AcaiCardProps) {
 			params: { offer: JSON.stringify(item) },
 		})
 
-	if (isCompact) {
-		return (
-			<View className="mb-4 rounded-2xl border border-gray-100 bg-white p-3 shadow-sm">
-				<View className="gap-3">
-					<OfferThumbnail source={image} fullWidth />
-
-					<View className="min-w-0 flex-1">
-						<View className="flex-row items-start gap-1">
-							<MapPin size={15} color="#7C3AED" />
-							<Text
-								numberOfLines={2}
-								className="min-w-0 flex-1 text-sm font-medium text-gray-700"
-							>
-								{item.municipality.name} - {item.municipality.state}
-							</Text>
-						</View>
-
-						<View className="mt-1 flex-row items-center gap-1">
-							<CalendarDays size={14} color="#6B7280" />
-							<Text className="text-xs text-gray-500">
-								Oferta em {formatOfferDate(item.dates.offer_date)}
-							</Text>
-						</View>
-
-						<View className="mt-2 flex-row items-center gap-1">
-							<Package size={15} color="#6B7280" />
-							<Text className="text-base font-semibold text-gray-900">
-								{item.volume.kg.toLocaleString("pt-BR")} kg
-							</Text>
-						</View>
-
-						<Text numberOfLines={1} className="mt-1 text-xs text-gray-400">
-							{item.volume.original} {item.volume.unit} disponíveis
-						</Text>
-
-						<View className="mt-2 flex-row items-end justify-between gap-2">
-							<View className="min-w-0 flex-1">
-								<Text
-									numberOfLines={1}
-									adjustsFontSizeToFit
-									className="text-2xl font-bold text-violet-700"
-								>
-									{formatOfferCurrency(pricePerKg)}
-								</Text>
-								<Text className="text-xs text-gray-400">/ kg</Text>
-							</View>
-
-							<View className="items-end">
-								<View className="flex-row items-center gap-1">
-									<TrendingUp size={13} color="#16A34A" />
-									<Text className="text-xs font-semibold text-green-600">
-										{item.volume.lata} latas
-									</Text>
-								</View>
-								<Text className="text-[10px] text-gray-400">
-									{item.volume.tela} telas
-								</Text>
-							</View>
-						</View>
-					</View>
-				</View>
-
-				<View className="mt-3 flex-row flex-wrap items-center gap-2">
-					<Text className="rounded-full bg-violet-100 px-2 py-1 text-xs text-violet-700">
-						{typeLabel}
-					</Text>
-					<Text className="rounded-full bg-green-100 px-2 py-1 text-xs text-green-700">
-						{statusLabel}
-					</Text>
-				</View>
-
-				<View className="mt-3 flex-row items-center justify-between gap-3">
-					<View className="min-w-0 flex-1 flex-row items-center gap-1">
-						<Star size={14} fill="#FACC15" color="#FACC15" />
-						<Text numberOfLines={1} className="flex-1 text-xs text-gray-500">
-							{item.user.name}
-						</Text>
-					</View>
-
-					<Pressable
-						onPress={openDetails}
-						className="rounded-xl border border-green-300 bg-green-100 px-4 py-2"
-					>
-						<Text className="text-sm font-semibold text-green-700">Ver detalhes</Text>
-					</Pressable>
-				</View>
-			</View>
-		)
-	}
-
 	return (
 		<View className="bg-white rounded-2xl p-3 mb-4 shadow-sm border border-gray-100 flex-row gap-3">
 			<OfferThumbnail source={image} />
 
-			<View className="flex-1 justify-between">
+			<View className="min-w-0 flex-1 justify-between">
 				<View className="gap-2">
 					<View className="flex-row items-center gap-1">
 						<MapPin size={14} color="#7C3AED" />
-						<Text className="text-gray-700 font-medium text-sm">
+						<Text numberOfLines={2} className="min-w-0 flex-1 text-gray-700 font-medium text-sm">
 							{item.municipality.name} - {item.municipality.state}
 						</Text>
 					</View>
@@ -201,7 +110,7 @@ export function AcaiCard({ item, image }: AcaiCardProps) {
 						{item.volume.original} {item.volume.unit} disponíveis
 					</Text>
 
-					<View className="flex-row gap-2">
+					<View className="flex-row flex-wrap gap-1">
 						<Text className="bg-violet-100 text-violet-700 text-xs px-2 py-1 rounded-full">
 							{typeLabel}
 						</Text>
@@ -215,13 +124,13 @@ export function AcaiCard({ item, image }: AcaiCardProps) {
 				<View className="flex-row items-center gap-1">
 					<Star size={14} fill="#FACC15" color="#FACC15" />
 
-					<Text className="text-xs text-gray-500">{item.user.name}</Text>
+					<Text numberOfLines={1} className="min-w-0 flex-1 text-xs text-gray-500">{item.user.name}</Text>
 				</View>
 			</View>
 
 			<View className="justify-between items-end">
 				<View className="items-end">
-					<Text className="text-2xl font-bold text-violet-700">
+					<Text className={width < 380 ? "text-xl font-bold text-violet-700" : "text-2xl font-bold text-violet-700"}>
 						{formatOfferCurrency(pricePerKg)}
 					</Text>
 
@@ -240,9 +149,9 @@ export function AcaiCard({ item, image }: AcaiCardProps) {
 
 				<Pressable
 					onPress={openDetails}
-					className="bg-green-100 border border-green-300 px-4 py-2 rounded-xl"
+					className="bg-green-100 border border-green-300 px-2 py-2 rounded-xl sm:px-4"
 				>
-					<Text className="text-green-700 font-semibold text-sm">Ver detalhes</Text>
+					<Text className="text-green-700 font-semibold text-xs sm:text-sm">Ver detalhes</Text>
 				</Pressable>
 			</View>
 		</View>
