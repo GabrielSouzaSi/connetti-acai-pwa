@@ -1,4 +1,4 @@
-import { OfferThumbnail } from "@/components/OfferThumbnail"
+import { OFFER_CARD_STACK_WIDTH, OfferThumbnail } from "@/components/OfferThumbnail"
 import { UpgradePlanModal } from "@/components/UpgradePlanModal"
 import { calculateOfferValues, formatOfferCurrency } from "@/utils/offerValues"
 import { router } from "expo-router"
@@ -61,7 +61,7 @@ function formatOfferDate(value: string) {
 
 export function AcaiCard({ item, image }: AcaiCardProps) {
 	const { width } = useWindowDimensions()
-	const isCompact = width < 480
+	const isCompact = width < OFFER_CARD_STACK_WIDTH
 	const typeLabel = item.type === "sell" ? "Venda" : "Compra"
 	const pricePerKg =
 		calculateOfferValues(item.volume.original, item.volume.unit, item.price)?.kg.unitPrice ??
@@ -83,8 +83,8 @@ export function AcaiCard({ item, image }: AcaiCardProps) {
 	if (isCompact) {
 		return (
 			<View className="mb-4 rounded-2xl border border-gray-100 bg-white p-3 shadow-sm">
-				<View className="flex-row gap-3">
-					<OfferThumbnail source={image} />
+				<View className="gap-3">
+					<OfferThumbnail source={image} fullWidth />
 
 					<View className="min-w-0 flex-1">
 						<View className="flex-row items-start gap-1">

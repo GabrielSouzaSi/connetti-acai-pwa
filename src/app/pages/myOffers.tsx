@@ -1,4 +1,4 @@
-import { OfferThumbnail } from "@/components/OfferThumbnail"
+import { OFFER_CARD_STACK_WIDTH, OfferThumbnail } from "@/components/OfferThumbnail"
 import { ConfirmationModal } from "@/components/ConfirmationModal"
 import { Header } from "@/components/Header"
 import { useAuth } from "@/hooks/useAuth"
@@ -19,7 +19,7 @@ import {
 	XCircle,
 } from "lucide-react-native"
 import { useCallback, useState } from "react"
-import { ActivityIndicator, FlatList, Pressable, Text, View } from "react-native"
+import { ActivityIndicator, FlatList, Pressable, Text, useWindowDimensions, View } from "react-native"
 import Toast from "react-native-toast-message"
 
 export interface MyOffer {
@@ -112,6 +112,8 @@ function getStatusConfig(status: string) {
 }
 
 function MyOfferCard({ item, onCancelled }: { item: MyOffer; onCancelled: () => Promise<void> }) {
+	const { width } = useWindowDimensions()
+	const stackImage = width < OFFER_CARD_STACK_WIDTH
 	const [cancelling, setCancelling] = useState(false)
 	const [confirmCancelVisible, setConfirmCancelVisible] = useState(false)
 	const typeLabel = item.type === "sell" ? "Venda" : "Compra"
@@ -156,8 +158,8 @@ function MyOfferCard({ item, onCancelled }: { item: MyOffer; onCancelled: () => 
 	return (
 		<>
 			<View className="bg-white rounded-2xl p-3 mb-4 shadow-sm border border-gray-100">
-				<View className="flex-row gap-3">
-					<OfferThumbnail source={acaiImage} />
+				<View className={stackImage ? "gap-3" : "flex-row gap-3"}>
+					<OfferThumbnail source={acaiImage} fullWidth={stackImage} />
 
 					<View className="min-w-0 flex-1 justify-between">
 						<View className="gap-2">
