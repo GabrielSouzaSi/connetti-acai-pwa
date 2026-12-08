@@ -1,3 +1,4 @@
+import { OfferThumbnail } from "@/components/OfferThumbnail"
 import { ConfirmationModal } from "@/components/ConfirmationModal"
 import { Header } from "@/components/Header"
 import { useAuth } from "@/hooks/useAuth"
@@ -18,7 +19,7 @@ import {
 	XCircle,
 } from "lucide-react-native"
 import { useCallback, useState } from "react"
-import { ActivityIndicator, FlatList, Image, Pressable, Text, View } from "react-native"
+import { ActivityIndicator, FlatList, Pressable, Text, View } from "react-native"
 import Toast from "react-native-toast-message"
 
 export interface MyOffer {
@@ -156,13 +157,9 @@ function MyOfferCard({ item, onCancelled }: { item: MyOffer; onCancelled: () => 
 		<>
 			<View className="bg-white rounded-2xl p-3 mb-4 shadow-sm border border-gray-100">
 				<View className="flex-row gap-3">
-					<Image
-						source={acaiImage}
-						className="w-28 h-28 rounded-2xl"
-						resizeMode="cover"
-					/>
+					<OfferThumbnail source={acaiImage} />
 
-					<View className="flex-1 justify-between">
+					<View className="min-w-0 flex-1 justify-between">
 						<View className="gap-2">
 							<View className="flex-row items-center gap-1">
 								<MapPin size={14} color="#7C3AED" />

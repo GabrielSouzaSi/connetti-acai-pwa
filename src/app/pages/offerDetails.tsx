@@ -113,7 +113,13 @@ export default function PageOfferDetails() {
 				contentContainerClassName="p-5 pb-10"
 				showsVerticalScrollIndicator={false}
 			>
-				<Image source={image} className="h-48 w-full rounded-2xl" resizeMode="cover" />
+				<View style={{ alignSelf: "center", width: "100%", maxWidth: 440, aspectRatio: 1 }}>
+					<Image
+						source={image}
+						style={{ width: "100%", height: "100%", borderRadius: 16 }}
+						resizeMode="contain"
+					/>
+				</View>
 
 				<View className="mt-4 rounded-2xl border border-gray-200 bg-white p-5">
 					<View className="flex-row items-start justify-between gap-3">
@@ -227,12 +233,13 @@ export default function PageOfferDetails() {
 
 				{offer.user?.name ? (
 					<View className="mt-4 flex-row items-center gap-3 rounded-2xl border border-gray-200 bg-white p-5">
-						<Image
-							source={{
-								uri: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e",
-							}}
-							className="w-20 h-20 rounded-full"
-						/>
+						<View style={{ width: "20%", maxWidth: 80, aspectRatio: 1 }}>
+							<Image
+								source={{ uri: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e" }}
+								style={{ width: "100%", height: "100%", borderRadius: 40 }}
+								resizeMode="cover"
+							/>
+						</View>
 						<View className="flex-1">
 							<Text className="text-xs font-semibold uppercase text-purple-700">
 								{participantLabel}

@@ -1,3 +1,4 @@
+import { OfferThumbnail } from "@/components/OfferThumbnail"
 import { UpgradePlanModal } from "@/components/UpgradePlanModal"
 import { calculateOfferValues, formatOfferCurrency } from "@/utils/offerValues"
 import { router } from "expo-router"
@@ -83,7 +84,7 @@ export function AcaiCard({ item, image }: AcaiCardProps) {
 		return (
 			<View className="mb-4 rounded-2xl border border-gray-100 bg-white p-3 shadow-sm">
 				<View className="flex-row gap-3">
-					<Image source={image} className="h-28 w-28 rounded-2xl" resizeMode="cover" />
+					<OfferThumbnail source={image} />
 
 					<View className="min-w-0 flex-1">
 						<View className="flex-row items-start gap-1">
@@ -171,7 +172,7 @@ export function AcaiCard({ item, image }: AcaiCardProps) {
 
 	return (
 		<View className="bg-white rounded-2xl p-3 mb-4 shadow-sm border border-gray-100 flex-row gap-3">
-			<Image source={image} className="w-28 h-28 rounded-2xl" resizeMode="cover" />
+			<OfferThumbnail source={image} />
 
 			<View className="flex-1 justify-between">
 				<View className="gap-2">
@@ -256,8 +257,8 @@ export function AcaiCardBasic({ item, image }: AcaiCardProps) {
 	return (
 		<>
 			<View className="mb-4 overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm">
-				<View className="relative h-44">
-					<Image source={image} className="h-full w-full" resizeMode="cover" />
+				<View className="relative" style={{ width: "100%", aspectRatio: 2, maxHeight: 240 }}>
+					<Image source={image} style={{ width: "100%", height: "100%" }} resizeMode="cover" />
 
 					<Pressable
 						onPress={() => setUpgradeModalVisible(true)}
