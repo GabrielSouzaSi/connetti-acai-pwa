@@ -3,6 +3,13 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <script>
+      if (navigator.standalone === true) {
+        document.documentElement.classList.add("ios-standalone");
+        document.querySelector('meta[name="viewport"]').content += ", maximum-scale=1, user-scalable=no";
+        document.addEventListener("gesturestart", (event) => event.preventDefault(), { passive: false });
+      }
+    </script>
     <meta name="theme-color" content="#581c87" />
     <title>Connetti Açaí</title>
     <link rel="manifest" href="/manifest.webmanifest" />
@@ -11,6 +18,7 @@
       html, body, #root { height: 100%; }
       body { margin: 0; }
       #root { display: flex; height: 100dvh; }
+      .ios-standalone, .ios-standalone * { touch-action: pan-x pan-y; }
     </style>
   </head>
   <body>
