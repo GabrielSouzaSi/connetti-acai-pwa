@@ -76,7 +76,7 @@ export default function App() {
 							<SafeAreaView edges={["top"]} />
 						</View>
 
-						<View className="flex-1 px-10 bg-background justify-center gap-5">
+						<View className="flex-1 px-6 bg-background justify-center gap-5">
 							<View style={{ alignSelf: "center", width: "100%", maxWidth: 320, aspectRatio: 1 }}>
 								<Image
 									style={{ width: "100%", height: "100%" }}
@@ -100,7 +100,7 @@ export default function App() {
 				<Text className="text-white text-2xl font-semibold">Entrar</Text>
 			</TouchableOpacity> */}
 
-							<View className="gap-3">
+							<View className="w-full max-w-[440px] self-center gap-3">
 								<Controller
 									control={control}
 									name="identifier"
@@ -109,7 +109,7 @@ export default function App() {
 									}}
 									render={({ field: { onChange } }) => (
 										<Field
-											className={`${!!errors.identifier ? "border-red-500" : ""}`}
+											className={`h-14 w-full text-base ${!!errors.identifier ? "border-red-500" : ""}`}
 											placeholder="E-mail ou telefone"
 											onChangeText={onChange}
 											autoCapitalize="none"
@@ -130,7 +130,7 @@ export default function App() {
 									rules={{ required: "Informe a senha!" }}
 									render={({ field: { onChange } }) => (
 										<Field
-											className={`mt-5 ${
+											className={`h-14 w-full text-base ${
 												!!errors.password ? "border-red-500" : ""
 											}`}
 											placeholder="Senha"
